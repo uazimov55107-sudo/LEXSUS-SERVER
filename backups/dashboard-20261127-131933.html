@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEXSUS SERVER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8eefc;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#111a30;padding:28px 18px;border-right:1px solid #25314c}
+.logo{font-size:25px;font-weight:bold;color:#64b5ff;margin-bottom:35px}
+nav a{display:block;color:#aab8d0;padding:14px;margin:7px 0;text-decoration:none;border-radius:9px}
+nav a:first-child,nav a:hover{background:#203657;color:white}
+main{padding:35px;width:100%;max-width:1400px;margin:auto}
+h1{margin-top:0;font-size:30px}
+.status{color:#50e0a0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:28px 0}
+.card{background:#151f35;border:1px solid #293954;border-radius:14px;padding:22px}
+.card small{color:#9bacc8}
+.value{font-size:29px;font-weight:bold;margin-top:15px}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.module{background:#151f35;padding:22px;border-radius:12px;border:1px solid #293954}
+.module h3{margin-top:0;color:#75baff}
+.tag{font-size:12px;color:#f0c36b}
+footer{color:#71819d;margin-top:35px}
+@media(max-width:650px){.layout{display:block}aside{width:100%}nav{display:flex;flex-wrap:wrap}nav a{padding:9px}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo">LEXSUS SERVER</div>
+<nav>
+<a href="/">Dashboard</a>
+<a href="#hosting">Hosting</a>
+<a href="#vps">VPS Manager</a>
+<a href="#storage">Storage</a>
+<a href="#database">Database</a>
+<a href="#monitoring">Monitoring</a>
+<a href="#security">Security</a>
+</nav>
+</aside>
+<main>
+<h1>Server boshqaruv paneli</h1>
+<p class="status">● SERVER ONLINE</p>
+<div class="cards">
+<div class="card"><small>CPU yuklanishi</small><div class="value" id="cpu">--</div></div>
+<div class="card"><small>RAM ishlatilishi</small><div class="value" id="ram">--</div></div>
+<div class="card"><small>Disk bo‘sh joyi</small><div class="value" id="disk">--</div></div>
+<div class="card"><small>CPU yadrolari</small><div class="value" id="cores">--</div></div>
+</div>
+<h2>Server modullari</h2>
+<div class="modules">
+<div class="module" id="hosting"><h3>Hosting</h3><p>Saytlar va domenlarni boshqarish</p><span class="tag">Keyingi ishlab chiqish bosqichi</span></div>
+<div class="module" id="vps"><h3>VPS Manager</h3><p>Virtual serverlarni boshqarish</p><span class="tag">Keyingi ishlab chiqish bosqichi</span></div>
+<div class="module" id="storage"><h3>Storage</h3><p>Fayllar va saqlash tizimi</p><span class="tag">Keyingi ishlab chiqish bosqichi</span></div>
+<div class="module" id="database"><h3>Database</h3><p>Ma’lumotlar bazalarini boshqarish</p><span class="tag">Keyingi ishlab chiqish bosqichi</span></div>
+<div class="module" id="monitoring"><h3>Monitoring</h3><p>Server resurslari monitoringi</p><span class="tag">API orqali faol</span></div>
+<div class="module" id="security"><h3>Security</h3><p>Xavfsizlik va kirish nazorati</p><span class="tag">Keyingi ishlab chiqish bosqichi</span></div>
+</div>
+<footer>LEXSUS SERVER · Boshqaruv markazi · v1.0.0</footer>
+</main>
+</div>
+<script>
+async function update(){
+try{
+const r=await fetch('/api/v1/system');
+const d=await r.json();
+document.getElementById('cpu').textContent=d.cpu.usage_percent+'%';
+document.getElementById('ram').textContent=d.memory.used_gb+' / '+d.memory.total_gb+' GB';
+document.getElementById('disk').textContent=d.disk.free_gb+' GB';
+document.getElementById('cores').textContent=d.cpu.cores;
+}catch(e){console.error(e)}
+}
+update();setInterval(update,3000);
+</script>
+</body>
+</html>
